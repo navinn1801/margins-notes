@@ -4,6 +4,8 @@ Margins is a responsive workspace for plain-text notes, built for the Intern Ful
 
 Create a note with a title and content, open it to make changes, or delete it after confirming. Search matches text in titles and content. You can sort notes and switch between grid and list layouts.
 
+[Live demo](https://margins-production-c6a8c8d7.up.railway.app)
+
 ## Run locally
 
 Use Node.js 24 or later and npm.
