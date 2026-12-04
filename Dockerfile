@@ -13,6 +13,6 @@ COPY --from=build --chown=node:node /app/package.json ./
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --chown=node:node server ./server
-USER node
 EXPOSE 3000
-CMD ["node", "server/index.js"]
+# Hosted volumes can mount with root ownership. Run the app as node after preparing the mount.
+CMD ["sh", "-c", "chown node:node /data && exec setpriv --reuid=node --regid=node --init-groups node server/index.js"]
